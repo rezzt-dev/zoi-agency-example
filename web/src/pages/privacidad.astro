@@ -1,0 +1,297 @@
+---
+import LegalSection from "@/components/legal/legal-section.astro";
+import LegalValue from "@/components/legal/legal-value.astro";
+import { legalConfig } from "@/config/legal";
+import { siteConfig } from "@/config/site";
+import LegalLayout from "@/layouts/legal-layout.astro";
+import { defineSections } from "@/lib/legal";
+
+const { owner, processors } = legalConfig;
+
+const { list, byId: s } = defineSections({
+  responsable: "Responsable del tratamiento",
+  datos: "Qué datos trato y de dónde salen",
+  finalidades: "Para qué los uso y con qué base legal",
+  plazos: "Cuánto tiempo los guardo",
+  destinatarios: "Quién más accede a tus datos",
+  transferencias: "Transferencias fuera de la UE",
+  redes: "Redes sociales",
+  derechos: "Tus derechos y cómo ejercerlos",
+  seguridad: "Seguridad y menores",
+  cambios: "Cambios en esta política",
+});
+---
+
+<LegalLayout
+  title="Política de privacidad"
+  description="Cómo trata Zoi Agency los datos personales de quien contacta o contrata, conforme al RGPD y la Ley Orgánica 3/2018 (LOPDGDD)."
+  heading={{ lead: "Política de", em: "privacidad" }}
+  intro="Qué datos personales trato, para qué, cuánto tiempo y qué puedes hacer con ellos. Sin letra pequeña escondida."
+  summary={[
+    "Solo trato los datos que tú me das al escribirme o al contratar. La web no rastrea tu navegación.",
+    "Los uso para responderte y, si trabajamos juntos, para dar el servicio y facturar.",
+    "<strong>No vendo ni cedo tus datos</strong> a nadie con fines comerciales.",
+    "Puedes pedirme verlos, corregirlos o borrarlos cuando quieras escribiendo a mi correo.",
+  ]}
+  sections={list}
+>
+  <LegalSection {...s.responsable}>
+    <p>El responsable de tus datos es quien decide para qué y cómo se tratan. En esta web es:</p>
+    <div class="legal-card">
+      <dl>
+        <div>
+          <dt>Responsable</dt>
+          <dd>
+            <LegalValue value={owner.name} /> ({owner.tradeName})
+          </dd>
+        </div>
+        <div>
+          <dt>NIF</dt>
+          <dd>
+            <LegalValue value={owner.nif} />
+          </dd>
+        </div>
+        <div>
+          <dt>Domicilio</dt>
+          <dd>
+            <LegalValue value={owner.address} />
+          </dd>
+        </div>
+        <div>
+          <dt>Correo de contacto</dt>
+          <dd>
+            <LegalValue value={owner.email} />
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <p>
+      No hay delegado de protección de datos porque la actividad no lo exige (art. 37 RGPD y art. 34
+      LOPDGDD). Para cualquier asunto de privacidad, escribe al correo de arriba.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.datos}>
+    <p>
+      Esta web no tiene formularios propios, ni registro de usuarios, ni herramientas de analítica o
+      publicidad. Solo trato datos en estos casos:
+    </p>
+    <ul>
+      <li>
+        <strong>Si me escribes por WhatsApp:</strong> tu número de teléfono, tu nombre o alias de
+        WhatsApp y lo que me cuentes en la conversación.
+      </li>
+      <li>
+        <strong>Si usas el formulario de contacto</strong> (alojado en Systeme.io): los datos que
+        rellenes, normalmente nombre, correo y el mensaje.
+      </li>
+      <li>
+        <strong>Si me escribes por correo:</strong> tu dirección y lo que incluyas en el mensaje.
+      </li>
+      <li>
+        <strong>Si contratas:</strong> además, los datos de facturación (nombre o razón social, NIF
+        y domicilio) y la información de tu negocio y tu canal necesaria para trabajar.
+      </li>
+      <li>
+        <strong>Al visitar la web:</strong> el servidor de alojamiento guarda registros técnicos
+        (dirección IP, navegador, fecha y página) por seguridad. No los uso para identificarte.
+      </li>
+    </ul>
+    <p>
+      No pido datos especialmente protegidos (salud, ideología, etc.). Te pido que no los incluyas
+      en tus mensajes.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.finalidades}>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Para qué</th>
+            <th scope="col">Base legal (art. 6 RGPD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Responder a tu consulta y ver si encaja trabajar juntos</th>
+            <td>
+              Aplicar medidas precontractuales a petición tuya (art. 6.1.b) y tu consentimiento al
+              escribirme (art. 6.1.a).
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Dar el servicio contratado y comunicarnos durante el proceso</th>
+            <td>Ejecución del contrato (art. 6.1.b).</td>
+          </tr>
+          <tr>
+            <th scope="row">Facturar y cumplir obligaciones fiscales y contables</th>
+            <td>Obligación legal (art. 6.1.c).</td>
+          </tr>
+          <tr>
+            <th scope="row">Enviarte novedades de servicios parecidos a los que ya contrataste</th>
+            <td>
+              Interés legítimo (art. 6.1.f y art. 21.2 LSSI-CE). Puedes oponerte en cada mensaje o
+              en cualquier momento.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Mantener la seguridad de la web (registros del servidor)</th>
+            <td>Interés legítimo en proteger la web (art. 6.1.f).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      No tomo decisiones automatizadas ni elaboro perfiles con tus datos. Nunca te enviaré
+      comunicaciones comerciales si no eres cliente o no lo has pedido expresamente.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.plazos}>
+    <ul>
+      <li>
+        <strong>Consultas que no acaban en contratación:</strong> hasta un año desde el último
+        contacto, por si retomamos la conversación. Luego se borran.
+      </li>
+      <li>
+        <strong>Clientes:</strong> mientras dure la relación y, después, el tiempo necesario para
+        atender posibles reclamaciones (en general, 5 años según el art. 1964 del Código Civil).
+      </li>
+      <li>
+        <strong>Facturas y datos contables:</strong> 6 años (art. 30 del Código de Comercio) y, a
+        efectos fiscales, al menos 4 años (art. 66 de la Ley General Tributaria).
+      </li>
+      <li>
+        <strong>Registros técnicos del servidor:</strong> el plazo que fije el proveedor de
+        alojamiento, normalmente unas semanas.
+      </li>
+    </ul>
+    <p>
+      Pasados esos plazos los datos se borran o se bloquean, como exige el art. 32 de la LOPDGDD.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.destinatarios}>
+    <p>
+      No cedo tus datos a terceros salvo obligación legal (por ejemplo, a la Agencia Tributaria o a
+      jueces y tribunales). Para trabajar uso proveedores que acceden a algunos datos solo para
+      prestarme su servicio, con un contrato que les obliga a protegerlos (art. 28 RGPD):
+    </p>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Para qué</th>
+            <th scope="col">Dónde</th>
+          </tr>
+        </thead>
+        <tbody>
+          {processors.map((p) => (
+            <tr>
+              <th scope="row">
+                <LegalValue value={p.name} />
+              </th>
+              <td>{p.purpose}</td>
+              <td>
+                <LegalValue value={p.location} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </LegalSection>
+
+  <LegalSection {...s.transferencias}>
+    <p>
+      Intento trabajar con proveedores de la Unión Europea. Cuando alguno puede enviar datos fuera
+      (como WhatsApp, del grupo Meta, a Estados Unidos), lo hace con las garantías del RGPD:
+      empresas adheridas al Marco de Privacidad de Datos UE-EE. UU., declarado adecuado por la
+      Comisión Europea, o cláusulas contractuales tipo aprobadas por la Comisión.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.redes}>
+    <p>
+      Tengo perfiles en{" "}
+      <a href={siteConfig.social.youtube} target="_blank" rel="noopener">
+        YouTube
+      </a>
+      e{" "}
+      <a href={siteConfig.social.instagram} target="_blank" rel="noopener">
+        Instagram
+      </a>
+      . Si me sigues, comentas o me escribes allí, esa red trata tus datos según su propia política
+      de privacidad. Yo solo veo lo que la red muestra públicamente o lo que me envías, y lo uso
+      para responderte.
+    </p>
+    <p>
+      Esta web solo enlaza a esas redes: no carga sus botones, vídeos ni píxeles de seguimiento, así
+      que no reciben datos tuyos hasta que pulsas el enlace.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.derechos}>
+    <p>Sobre tus datos puedes ejercer en cualquier momento estos derechos:</p>
+    <ul>
+      <li>
+        <strong>Acceso:</strong> saber qué datos tuyos trato.
+      </li>
+      <li>
+        <strong>Rectificación:</strong> corregir los que estén mal.
+      </li>
+      <li>
+        <strong>Supresión:</strong> pedir que los borre.
+      </li>
+      <li>
+        <strong>Oposición:</strong> pedir que deje de usarlos para algo concreto.
+      </li>
+      <li>
+        <strong>Limitación:</strong> pedir que los conserve sin usarlos mientras se resuelve algo.
+      </li>
+      <li>
+        <strong>Portabilidad:</strong> recibirlos en un formato que puedas llevarte a otro sitio.
+      </li>
+      <li>
+        <strong>Retirar tu consentimiento</strong> cuando lo hayas dado, sin que afecte a lo hecho
+        antes.
+      </li>
+    </ul>
+    <p>
+      Para ejercerlos, escribe a <LegalValue value={owner.email} /> indicando qué derecho quieres
+      ejercer. Si tengo dudas razonables sobre tu identidad, podré pedirte que la acredites. Te
+      responderé en un plazo máximo de un mes.
+    </p>
+    <p class="legal-note">
+      Si crees que no he tratado bien tus datos, puedes reclamar ante la Agencia Española de
+      Protección de Datos (
+      <a href="https://www.aepd.es" target="_blank" rel="noopener">
+        www.aepd.es
+      </a>
+      ), C/ Jorge Juan 6, 28001 Madrid. Te agradecería que antes me escribieras para intentar
+      solucionarlo.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.seguridad}>
+    <p>
+      Aplico medidas técnicas y organizativas proporcionadas para proteger tus datos: conexión
+      cifrada (HTTPS), acceso con contraseña y doble factor a las herramientas que uso, y acceso
+      limitado a lo imprescindible.
+    </p>
+    <p>
+      Mis servicios están dirigidos a profesionales. No trato a sabiendas datos de menores de 14
+      años, que no pueden dar su consentimiento por sí mismos (art. 7 LOPDGDD).
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.cambios}>
+    <p>
+      Puedo actualizar esta política si cambia la ley o la forma de trabajar. La fecha de la última
+      actualización está siempre arriba. Si el cambio es importante y eres cliente, te avisaré
+      directamente.
+    </p>
+  </LegalSection>
+</LegalLayout>

@@ -1,0 +1,93 @@
+---
+import { Icon } from "astro-icon/components";
+import { offer } from "@/data/content";
+---
+
+<section id="servicios" class="section-rule py-24 sm:py-32" aria-labelledby="servicios-title">
+  <div class="container-site grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-32">
+        <h2 id="servicios-title" class="text-[clamp(1.9rem,3.6vw,2.75rem)]" data-reveal="words">
+          Qué hacemos <em>juntos</em>
+        </h2>
+        <p class="text-dim mt-5 max-w-[24em]" data-reveal>
+          {offer.intro}
+        </p>
+      </div>
+    </div>
+
+    <!-- la secuencia es real: el orden importa, por eso va numerada -->
+    <ol class="steps relative lg:col-span-8" data-steps>
+      <span class="steps-track" aria-hidden="true">
+        <span class="steps-fill" data-steps-fill></span>
+      </span>
+      {offer.items.map((item, i) => (
+        <li class="step group border-line relative border-t first:border-t-0" data-step>
+          <div class="grid gap-x-8 gap-y-3 py-8 pl-14 sm:grid-cols-[9.5rem_1fr] sm:py-9 sm:pl-16">
+            <span
+              class="step-num text-faint absolute top-8 left-0 grid size-9 place-items-center rounded-full font-serif text-base italic sm:top-9"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <h3 class="text-gold flex items-center gap-2.5 pt-1 font-sans text-sm font-medium tracking-[0.01em]">
+              <Icon name={item.icon} class="size-4 shrink-0 opacity-80" aria-hidden="true" />
+              {item.label}
+            </h3>
+            <p class="text-dim max-w-[34em] text-[1.0625rem] leading-[1.7]">
+              <strong>{item.strong}</strong>
+              {item.text}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* linea vertical que une los numeros y se rellena con el scroll */
+  .steps-track {
+    position: absolute;
+    left: calc(1.125rem - 0.5px);
+    top: 3.25rem;
+    bottom: 3.25rem;
+    width: 1px;
+    background: var(--color-line);
+  }
+
+  .steps-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--color-gold-bright), var(--color-gold));
+    transform: scaleY(var(--progress, 1));
+    transform-origin: top;
+  }
+
+  .step-num {
+    background: var(--color-ink);
+    border: 1px solid var(--color-line-strong);
+    z-index: 1;
+    transition:
+      color 0.4s ease,
+      border-color 0.4s ease,
+      background-color 0.4s ease;
+  }
+
+  .step[data-active] .step-num,
+  .step:hover .step-num {
+    color: var(--color-ink);
+    background: var(--color-gold-bright);
+    border-color: var(--color-gold-bright);
+  }
+
+  .step > div {
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .step:hover > div {
+      transform: translateX(6px);
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import { review } from "@/data/content";
+---
+
+<section id="revision" class="section-rule py-24 sm:py-32" aria-labelledby="revision-title">
+  <div class="container-site grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-32">
+        <h2 id="revision-title" class="text-[clamp(1.9rem,3.6vw,2.75rem)]" data-reveal="words">
+          Así se ve <em>una revisión</em>
+        </h2>
+        <p class="text-dim mt-5 max-w-[24em]" data-reveal>
+          {review.text}
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-8">
+      <div class="border-line bg-ink-raised overflow-hidden rounded-xl border">
+        <div class="border-line flex items-center justify-between gap-4 border-b px-6 py-4 sm:px-8">
+          <p class="flex items-center gap-2.5 text-sm">
+            <span class="bg-gold-bright size-1.5 rounded-full" aria-hidden="true"></span>
+            <span class="text-bone font-medium">Revisión antes de publicar</span>
+          </p>
+          <p class="text-dim text-xs">{review.note}</p>
+        </div>
+
+        <ul>
+          {review.rows.map((row, i) => (
+            <li
+              class="review-row border-line grid gap-x-8 gap-y-3 border-t px-6 py-7 first:border-t-0 sm:grid-cols-[7rem_1fr] sm:px-8"
+              style={`--i:${i}`}
+              data-enter
+            >
+              <p class="text-gold pt-0.5 text-sm font-medium">{row.field}</p>
+              <div class="space-y-2.5">
+                <p class="text-dim flex gap-3 text-[0.98rem]">
+                  <span class="w-3 shrink-0 select-none" aria-hidden="true">
+                    −
+                  </span>
+                  <del class="strike decoration-transparent">
+                    <span class="sr-only">Antes: </span>
+                    {row.removed}
+                  </del>
+                </p>
+                <p class="added text-bone flex gap-3 text-[1.02rem] font-medium">
+                  <span class="text-gold-bright w-3 shrink-0 select-none" aria-hidden="true">
+                    +
+                  </span>
+                  <ins class="no-underline">
+                    <span class="sr-only">Después: </span>
+                    {row.added}
+                  </ins>
+                </p>
+                <p class="note text-gold-bright/90 pt-1 pl-6 font-serif text-[1.02rem] italic">
+                  {row.comment}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* tachado dibujado como fondo para poder animarlo */
+  .strike {
+    background-image: linear-gradient(var(--color-faint), var(--color-faint));
+    background-repeat: no-repeat;
+    background-position: 0 55%;
+    background-size: 100% 1px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-size 0.7s var(--ease-out-expo);
+    transition-delay: calc(var(--i) * 180ms + 200ms);
+  }
+
+  .added,
+  .note {
+    transition:
+      opacity 0.7s var(--ease-out-expo),
+      transform 0.7s var(--ease-out-expo);
+  }
+
+  .added {
+    transition-delay: calc(var(--i) * 180ms + 650ms);
+  }
+
+  .note {
+    transition-delay: calc(var(--i) * 180ms + 850ms);
+  }
+
+  :global(.js) .review-row:not(.is-in) .strike {
+    background-size: 0% 1px;
+  }
+
+  :global(.js) .review-row:not(.is-in) .added,
+  :global(.js) .review-row:not(.is-in) .note {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .review-row:not(.is-in) .strike {
+      background-size: 100% 1px;
+    }
+
+    :global(.js) .review-row:not(.is-in) .added,
+    :global(.js) .review-row:not(.is-in) .note {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

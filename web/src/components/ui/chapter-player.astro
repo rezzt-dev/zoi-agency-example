@@ -1,0 +1,156 @@
+---
+import { player } from "@/data/content";
+
+/**
+ * reproductor ficticio: el servicio contado como un video de youtube con capitulos.
+ * el script `effects/player.ts` avanza la barra y cambia el capitulo activo.
+ */
+const total = player.chapters.reduce((sum, c) => sum + c.weight, 0);
+---
+
+<figure
+  class="player load-blur relative"
+  style="--d: 520ms"
+  data-player
+  aria-label="Así trabajamos, contado como un vídeo con capítulos"
+>
+  <div class="player-tilt" data-tilt>
+    <div class="player-frame border-line bg-ink-raised relative aspect-[4/3] sm:aspect-video overflow-hidden rounded-xl border">
+      <!-- luz dorada que sigue al cursor -->
+      <div class="player-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <!-- cabecera: canal -->
+      <div class="absolute inset-x-0 top-0 flex items-center gap-3 p-[4.5%]">
+        <span
+          class="border-gold/50 text-gold-bright grid size-8 place-items-center rounded-full border font-serif text-sm italic"
+          aria-hidden="true"
+        >
+          Z
+        </span>
+        <span class="text-[0.78rem] leading-tight">
+          <span class="text-bone block font-medium">{player.channel}</span>
+          <span class="text-dim">Zoi Agency</span>
+        </span>
+      </div>
+
+      <!-- titulo del video -->
+      <p class="text-bone absolute inset-x-0 top-[24%] px-[8%] text-center font-serif text-[clamp(1.05rem,2.3vw,1.6rem)] leading-[1.2] text-balance">
+        {player.title}
+      </p>
+
+      <!-- boton de reproduccion: lleva a la seccion de servicios -->
+      <a
+        href="#servicios"
+        class="play-btn bg-gold-bright text-ink absolute top-[63%] left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full sm:size-16"
+        aria-label="Ver qué hacemos juntos"
+        data-magnetic
+      >
+        <svg viewBox="0 0 24 24" class="ml-1 size-6" fill="currentColor" aria-hidden="true">
+          <path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"></path>
+        </svg>
+      </a>
+
+      <!-- controles: capitulo actual y barra segmentada -->
+      <div class="from-ink/95 via-ink/60 absolute inset-x-0 bottom-0 bg-linear-to-t to-transparent px-[4.5%] pt-10 pb-[3.5%]">
+        <div class="mb-2.5 flex items-baseline justify-between gap-4 text-[0.78rem]">
+          <p class="truncate">
+            <span class="text-gold" data-player-label>
+              {player.chapters[0]?.label}
+            </span>
+            <span class="text-dim" data-player-line>
+              {" "}
+              · {player.chapters[0]?.line}
+            </span>
+          </p>
+          <p class="text-dim shrink-0 tabular-nums">
+            <span data-player-time>00:00</span> / {player.duration}
+          </p>
+        </div>
+        <ol class="flex gap-1" aria-label="Capítulos">
+          {player.chapters.map((chapter, i) => (
+            <li
+              class="chapter group/ch relative"
+              style={`flex-grow: ${chapter.weight}`}
+              data-chapter={i}
+              data-label={chapter.label}
+              data-line={chapter.line}
+              data-start={player.chapters.slice(0, i).reduce((s, c) => s + c.weight, 0) / total}
+              data-end={player.chapters.slice(0, i + 1).reduce((s, c) => s + c.weight, 0) / total}
+            >
+              <span class="sr-only">
+                {chapter.label}: {chapter.line}
+              </span>
+              <span class="bg-bone/20 block h-[3px] overflow-hidden rounded-full transition-[height] duration-200 group-hover/ch:h-[5px]">
+                <span
+                  class="bg-gold-bright block h-full origin-left"
+                  style={i === 0 ? "transform: scaleX(0.4)" : "transform: scaleX(0)"}
+                  data-chapter-fill
+                />
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .player {
+    perspective: 1400px;
+  }
+
+  .player-tilt {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+
+  .player-frame {
+    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.04) inset;
+  }
+
+  .player-glow {
+    background:
+      radial-gradient(
+        circle at var(--gx, 30%) var(--gy, 20%),
+        color-mix(in oklab, var(--color-gold) 22%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(circle at 80% 110%, rgb(201 168 76 / 0.08), transparent 50%);
+    transition: background-position 0.4s ease;
+  }
+
+  .play-btn {
+    box-shadow: 0 0 0 0 rgb(232 201 106 / 0.45);
+    animation: play-pulse 2.6s var(--ease-out-quart) infinite;
+    transition:
+      background-color 0.2s ease,
+      scale 0.3s var(--ease-out-expo);
+  }
+
+  .play-btn:hover {
+    scale: 1.06;
+    background: #f0d47e;
+  }
+
+  @keyframes play-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(232 201 106 / 0.45);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 22px rgb(232 201 106 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .play-btn {
+      animation: none;
+    }
+
+    .player-tilt {
+      transform: none;
+    }
+  }
+</style>

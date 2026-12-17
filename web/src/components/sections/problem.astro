@@ -1,0 +1,46 @@
+---
+import { problem } from "@/data/content";
+import Crowd from "@/components/ui/crowd.astro";
+---
+
+<section id="problema" class="section-rule py-24 sm:py-32" aria-labelledby="problema-title">
+  <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-4">
+      <h2
+        id="problema-title"
+        class="text-[clamp(1.9rem,3.6vw,2.75rem)] lg:sticky lg:top-32"
+        data-reveal="words"
+      >
+        El problema <br class="hidden lg:block" />
+        <em>no es</em> tu contenido
+      </h2>
+    </div>
+
+    <div class="lg:col-span-8">
+      <p
+        class="text-dim max-w-[30em] font-serif text-[clamp(1.35rem,2.5vw,1.85rem)] leading-[1.4] tracking-[-0.01em]"
+        data-reveal
+      >
+        {problem.before}
+        <strong class="highlight text-bone font-normal" data-enter>
+          {problem.highlight}
+        </strong>
+        {problem.after}
+      </p>
+
+      <div class="mt-14 grid items-end gap-8 sm:grid-cols-[1fr_minmax(0,14rem)]">
+        <Crowd
+          label={problem.crowdLabel}
+          class="border-line bg-ink-raised rounded-xl border p-6 sm:p-8"
+        />
+        <p class="text-dim text-[0.95rem] sm:pb-2" data-reveal>
+          {problem.crowdCaption}
+        </p>
+      </div>
+
+      <p class="text-dim mt-12 max-w-[34em] text-[1.0625rem]" data-reveal>
+        {problem.closing}
+      </p>
+    </div>
+  </div>
+</section>

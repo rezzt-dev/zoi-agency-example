@@ -1,0 +1,40 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/base-layout.astro";
+---
+
+<BaseLayout title="Página no encontrada" noindex>
+  <section id="hero" class="relative isolate overflow-hidden">
+    <div class="halo pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="container-site flex min-h-[85dvh] flex-col justify-center pt-32 pb-20">
+      <p class="kicker load-fade" style="--d: 0ms">
+        Error 404
+      </p>
+      <p
+        class="load-blur text-gold-bright mt-6 font-serif text-[clamp(6rem,20vw,11rem)] leading-[0.85] italic"
+        style="--d: 120ms"
+        aria-hidden="true"
+      >
+        404
+      </p>
+      <h1 class="load-fade mt-8 max-w-[14em] text-[clamp(2rem,4.5vw,3.25rem)]" style="--d: 260ms">
+        Este vídeo <em>no existe</em> en el canal
+      </h1>
+      <p class="load-fade text-dim mt-5 max-w-md text-lg" style="--d: 380ms">
+        Puede que el enlace esté roto o que la página se haya movido.
+      </p>
+      <div class="load-fade mt-10" style="--d: 500ms">
+        <a href="/" class="btn btn-primary" data-magnetic>
+          <Icon name="lucide:arrow-left" class="size-4" aria-hidden="true" />
+          Volver al inicio
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .halo {
+    background: radial-gradient(50% 50% at 25% 40%, rgb(201 168 76 / 0.1), transparent 70%);
+  }
+</style>

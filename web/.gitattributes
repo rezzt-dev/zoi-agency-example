@@ -1,0 +1,9 @@
+# finales de linea homogeneos (exfat no guarda permisos ni metadatos de unix)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff2 binary

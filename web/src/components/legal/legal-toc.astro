@@ -1,0 +1,25 @@
+---
+import type { LegalSectionInfo } from "@/lib/legal";
+
+interface Props {
+  sections: LegalSectionInfo[];
+}
+
+const { sections } = Astro.props;
+---
+
+<ol class="space-y-0.5">
+  {sections.map((s) => (
+    <li>
+      <a
+        href={`#${s.id}`}
+        class="text-dim hover:text-bone hover:bg-ink-soft flex gap-3 rounded-md px-2 py-1.5 text-[0.875rem] leading-snug transition-colors"
+      >
+        <span class="text-gold/80 font-serif tabular-nums italic">
+          {String(s.n).padStart(2, "0")}
+        </span>
+        <span>{s.title}</span>
+      </a>
+    </li>
+  ))}
+</ol>

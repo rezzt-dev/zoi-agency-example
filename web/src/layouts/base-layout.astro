@@ -1,0 +1,67 @@
+---
+import "@/styles/global.css";
+import serifLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import serifItalicLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url";
+import sansLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import { ClientRouter } from "astro:transitions";
+import { siteConfig } from "@/config/site";
+import SeoHead from "@/components/seo/seo-head.astro";
+import SiteFooter from "@/components/layout/site-footer.astro";
+import SiteHeader from "@/components/layout/site-header.astro";
+import WhatsappFloat from "@/components/layout/whatsapp-float.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const seo = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- precarga de las fuentes que se ven en el primer pintado (titular del hero y texto) -->
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifItalicLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
+
+    <SeoHead {...seo} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- marca que hay js antes del primer pintado y tras cada transicion -->
+    <script is:inline>
+      const markJs = () => document.documentElement.classList.add("js");
+      markJs();
+      document.addEventListener("astro:after-swap", markJs);
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body id="top" class="flex min-h-dvh flex-col">
+    <a
+      href="#contenido"
+      class="bg-gold-bright text-ink fixed top-3 left-3 z-(--z-index-skip) -translate-y-24 rounded-md px-4 py-2 text-sm font-semibold transition-transform focus:translate-y-0"
+    >
+      Saltar al contenido
+    </a>
+    <SiteHeader />
+    <main id="contenido" tabindex="-1" class="flex-1 outline-none" transition:animate="fade">
+      <slot />
+    </main>
+    <SiteFooter />
+    <WhatsappFloat />
+
+    <script>
+      import "@/scripts/main";
+    </script>
+  </body>
+</html>

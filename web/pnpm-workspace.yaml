@@ -1,0 +1,7 @@
+# configuracion de pnpm pensada para discos exfat:
+# exfat no admite enlaces simbolicos ni enlaces duros, asi que se usa
+# un node_modules plano (hoisted) y se copian los paquetes desde el store.
+nodeLinker: hoisted
+symlink: false
+packageImportMethod: copy
+preferSymlinkedExecutables: false

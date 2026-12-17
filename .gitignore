@@ -1,0 +1,52 @@
+# raiz del repositorio: la web vive en `web/` y tiene su propio `.gitignore`
+# (dist, .astro, node_modules y .env). aquí solo va lo que afecta a todo el árbol.
+
+# variables de entorno y secretos (nunca se versionan; solo `.env.example`)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# dependencias y compilación, por si se instalan o generan fuera de `web/`
+node_modules/
+dist/
+.astro/
+.docs/
+
+# cachés y artefactos de herramientas
+.pnpm-store/
+.eslintcache
+.prettiercache
+*.tsbuildinfo
+coverage/
+.vercel/
+.netlify/
+
+# registros
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# configuración local de agentes y runtime autogenerado (no se versiona)
+.claude/settings.local.json
+.github/modernize/
+
+# sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+._*
+
+# editores e ide (se versiona `.editorconfig`, no la configuración personal)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# temporales
+*.tmp
+*.bak

@@ -1,0 +1,123 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "@/config/site";
+import { cta } from "@/data/content";
+---
+
+<section
+  id="contacto"
+  class="section-rule relative isolate overflow-hidden py-24 sm:py-36"
+  aria-labelledby="contacto-title"
+>
+  <div class="cta-halo pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="container-site grid items-center gap-16 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <h2 id="contacto-title" class="text-[clamp(2.4rem,5.4vw,4rem)]" data-reveal="words">
+        ¿Encaja <em>contigo?</em>
+      </h2>
+      <p class="text-dim mt-6 max-w-[30em] text-[1.0625rem] sm:text-lg" data-reveal>
+        {cta.text}
+      </p>
+      <div class="mt-10" data-reveal>
+        <a
+          href={siteConfig.contact.whatsapp}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary text-[1.05rem]"
+          data-magnetic
+        >
+          <Icon name="simple-icons:whatsapp" class="size-5" aria-hidden="true" />
+          Escríbeme por WhatsApp
+        </a>
+        <p class="text-dim mt-5 text-sm">
+          ¿Prefieres otro canal?{" "}
+          <a
+            href={siteConfig.contact.page}
+            target="_blank"
+            rel="noopener"
+            class="link-underline text-bone hover:text-gold-bright"
+          >
+            Formulario de contacto
+          </a>
+        </p>
+        <p class="text-dim border-line mt-8 max-w-[34em] border-t pt-5 text-[0.8rem] leading-relaxed">
+          <strong class="text-bone font-medium">Privacidad.</strong> Responsable:{" "}
+          {siteConfig.author} ({siteConfig.name}).
+          {cta.privacy} Más información en la{" "}
+          <a href="/privacidad" class="link-underline text-bone hover:text-gold-bright">
+            política de privacidad
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+
+    <!-- vista previa del mensaje que se abre en whatsapp -->
+    <figure class="lg:col-span-5 lg:col-start-8" data-reveal>
+      <div class="chat border-line bg-ink-raised rounded-xl border">
+        <div class="border-line flex items-center gap-3 border-b px-5 py-4">
+          <span
+            class="border-gold/50 text-gold-bright grid size-10 place-items-center rounded-full border font-serif italic"
+            aria-hidden="true"
+          >
+            S
+          </span>
+          <div class="text-sm leading-tight">
+            <p class="text-bone font-medium">{siteConfig.author}</p>
+            <p class="text-dim mt-0.5 flex items-center gap-1.5 text-xs">
+              <span class="size-1.5 rounded-full bg-[#25d366]" aria-hidden="true"></span>
+              Zoi Agency · suele responder en el día
+            </p>
+          </div>
+        </div>
+        <div class="chat-body flex min-h-48 flex-col justify-end gap-3 p-5">
+          <p class="text-dim self-center text-[0.7rem]">Hoy</p>
+          <div
+            class="bg-gold-bright text-ink max-w-[88%] self-end rounded-[10px] rounded-br-[3px] px-4 py-3 text-[0.95rem] leading-snug"
+            data-typer
+          >
+            <p>
+              <span class="sr-only">Mensaje: </span>
+              <span data-typer-text>{siteConfig.whatsappMessage}</span>
+              <span class="typer-caret" data-typer-caret hidden aria-hidden="true"></span>
+            </p>
+            <p
+              class="text-ink/60 mt-1 flex items-center justify-end gap-1 text-[0.68rem]"
+              aria-hidden="true"
+            >
+              ahora <Icon name="lucide:check-check" class="size-3.5" />
+            </p>
+          </div>
+        </div>
+      </div>
+      <figcaption class="text-dim mt-4 text-sm">{cta.chatHint}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .cta-halo {
+    background: radial-gradient(50% 60% at 20% 50%, rgb(201 168 76 / 0.09), transparent 70%);
+  }
+
+  .typer-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.12em;
+    background: currentColor;
+    animation: caret 1s steps(1) infinite;
+  }
+
+  .typer-caret[hidden] {
+    display: none;
+  }
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>

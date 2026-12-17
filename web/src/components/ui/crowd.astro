@@ -1,0 +1,146 @@
+---
+/**
+ * "a todo el mundo" frente a "tu cliente ideal": una multitud de puntos que se
+ * apaga al entrar en pantalla y deja encendido solo uno.
+ * sin js se ve directamente el estado final (enfocado).
+ */
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+
+const W = 600;
+const H = 340;
+const COLS = 21;
+const ROWS = 11;
+const target = { x: 418, y: 168 };
+
+// generador pseudoaleatorio con semilla fija: la multitud es igual en cada build
+let seed = 7;
+const random = () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+};
+
+const dots: { x: number; y: number; r: number; d: number }[] = [];
+for (let row = 0; row < ROWS; row++) {
+  for (let col = 0; col < COLS; col++) {
+    const x = ((col + 0.5 + (row % 2) * 0.5) / (COLS + 0.5)) * W + (random() - 0.5) * 18;
+    const y = ((row + 0.5) / ROWS) * H + (random() - 0.5) * 18;
+    if (Math.hypot(x - target.x, y - target.y) < 26) continue;
+    if (random() < 0.12) continue;
+    const distance = Math.hypot(x - target.x, y - target.y);
+    dots.push({ x, y, r: 3 + random() * 2.2, d: Math.round(distance * 1.6) });
+  }
+}
+---
+
+<figure class:list={["crowd", className]} data-enter>
+  <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full overflow-visible" aria-hidden="true">
+    {dots.map((dot) => (
+      <circle
+        class="crowd-dot"
+        cx={dot.x.toFixed(1)}
+        cy={dot.y.toFixed(1)}
+        r={dot.r.toFixed(1)}
+        style={`--d:${dot.d}ms`}
+      />
+    ))}
+    <circle class="crowd-ring" cx={target.x} cy={target.y} r="22" />
+    <circle class="crowd-target" cx={target.x} cy={target.y} r="9" />
+    <g class="crowd-label">
+      <line x1={target.x + 14} y1={target.y - 14} x2={target.x + 58} y2={target.y - 58} />
+      <text x={target.x + 64} y={target.y - 62}>
+        {label}
+      </text>
+    </g>
+  </svg>
+  <figcaption class="sr-only">
+    Una multitud de puntos donde solo uno, tu cliente ideal, está resaltado.
+  </figcaption>
+</figure>
+
+<style>
+  .crowd-dot {
+    fill: var(--color-bone);
+    opacity: 0.14;
+    transition: opacity 900ms var(--ease-out-quart) var(--d);
+  }
+
+  .crowd-target {
+    fill: var(--color-gold-bright);
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0 0 10px rgb(232 201 106 / 0.6));
+    transition:
+      transform 900ms var(--ease-out-expo) 700ms,
+      fill 400ms 700ms,
+      filter 600ms 700ms;
+  }
+
+  .crowd-ring {
+    fill: none;
+    stroke: var(--color-gold-bright);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ring 2.4s var(--ease-out-quart) 1.4s infinite;
+    opacity: 0;
+  }
+
+  .crowd-label {
+    stroke: var(--color-gold);
+    fill: var(--color-gold-bright);
+    transition: opacity 600ms 1.2s;
+  }
+
+  .crowd-label line {
+    stroke-width: 1;
+  }
+
+  .crowd-label text {
+    stroke: none;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 24px;
+  }
+
+  /* estado previo (solo con js, antes de entrar en pantalla): toda la multitud igual */
+  :global(.js) .crowd:not(.is-in) .crowd-dot {
+    opacity: 0.55;
+  }
+
+  :global(.js) .crowd:not(.is-in) .crowd-target {
+    fill: var(--color-bone);
+    filter: none;
+    transform: scale(0.45);
+  }
+
+  :global(.js) .crowd:not(.is-in) .crowd-label {
+    opacity: 0;
+  }
+
+  :global(.js) .crowd:not(.is-in) .crowd-ring {
+    animation: none;
+  }
+
+  @keyframes ring {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.5);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crowd-ring {
+      animation: none;
+    }
+  }
+</style>

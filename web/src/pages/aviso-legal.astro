@@ -1,0 +1,204 @@
+---
+import LegalSection from "@/components/legal/legal-section.astro";
+import LegalValue from "@/components/legal/legal-value.astro";
+import { legalConfig } from "@/config/legal";
+import { siteConfig } from "@/config/site";
+import LegalLayout from "@/layouts/legal-layout.astro";
+import { defineSections } from "@/lib/legal";
+
+const { owner } = legalConfig;
+const domain = new URL("/", Astro.site).host;
+
+const { list, byId: s } = defineSections({
+  titular: "Quién está detrás de esta web",
+  objeto: "Para qué sirve esta web",
+  uso: "Condiciones de uso",
+  propiedad: "Propiedad intelectual e industrial",
+  resultados: "Casos, resultados y ejemplos",
+  responsabilidad: "Responsabilidad",
+  enlaces: "Enlaces a otras webs",
+  datos: "Protección de datos y cookies",
+  ley: "Legislación aplicable",
+});
+---
+
+<LegalLayout
+  title="Aviso legal"
+  description="Datos del titular de Zoi Agency y condiciones de uso de la web, según la Ley 34/2002 de servicios de la sociedad de la información (LSSI-CE)."
+  heading={{ lead: "Aviso", em: "legal" }}
+  intro="Quién soy, cómo contactarme y las reglas básicas para usar esta web. Lo exige la ley, pero lo he escrito para que se entienda a la primera."
+  summary={[
+    `Esta web es de <strong>${owner.name}</strong>, que trabaja con el nombre comercial <strong>${owner.tradeName}</strong>.`,
+    "Puedes usarla libremente para informarte; lo que no puedes es copiar sus textos, diseño o marca sin permiso.",
+    "Los casos de clientes son reales, pero cada negocio es distinto: no son una garantía de resultados.",
+    "Se rige por la ley española.",
+  ]}
+  sections={list}
+>
+  <LegalSection {...s.titular}>
+    <p>
+      En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad
+      de la información y de comercio electrónico (LSSI-CE), estos son los datos del titular de la
+      web <strong>{domain}</strong>:
+    </p>
+    <div class="legal-card">
+      <dl>
+        <div>
+          <dt>Titular</dt>
+          <dd>
+            <LegalValue value={owner.name} />
+          </dd>
+        </div>
+        <div>
+          <dt>Nombre comercial</dt>
+          <dd>{owner.tradeName}</dd>
+        </div>
+        <div>
+          <dt>NIF</dt>
+          <dd>
+            <LegalValue value={owner.nif} />
+          </dd>
+        </div>
+        <div>
+          <dt>Domicilio</dt>
+          <dd>
+            <LegalValue value={owner.address} />
+          </dd>
+        </div>
+        <div>
+          <dt>Correo electrónico</dt>
+          <dd>
+            <LegalValue value={owner.email} />
+          </dd>
+        </div>
+        <div>
+          <dt>Teléfono / WhatsApp</dt>
+          <dd>
+            <a href={siteConfig.contact.whatsapp} target="_blank" rel="noopener">
+              {owner.phone}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Actividad</dt>
+          <dd>{owner.activity}</dd>
+        </div>
+        {owner.registry && (
+          <div>
+            <dt>Datos registrales</dt>
+            <dd>{owner.registry}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+    <p>
+      La actividad no requiere autorización administrativa previa ni pertenencia a un colegio
+      profesional.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.objeto}>
+    <p>
+      Esta web presenta los servicios de {owner.tradeName}: estrategia, guiones, revisión de vídeos
+      y acompañamiento para que coaches, consultores y agencias capten clientes con YouTube. También
+      ofrece formas de contacto para quien quiera contar su caso.
+    </p>
+    <p>
+      En la web no se vende ni se paga nada. Cualquier contratación se acuerda después, por escrito,
+      según las <a href="/condiciones">condiciones de contratación</a>.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.uso}>
+    <p>
+      Al navegar por esta web pasas a ser usuario y aceptas este aviso legal. Te comprometes a
+      usarla de buena fe y, en concreto, a no:
+    </p>
+    <ul>
+      <li>Usarla para fines ilícitos o que perjudiquen a terceros o al titular.</li>
+      <li>Intentar dañar, sobrecargar o acceder sin permiso a la web o a sus sistemas.</li>
+      <li>Introducir virus o cualquier código que pueda causar daños.</li>
+      <li>Hacerte pasar por otra persona al contactar.</li>
+    </ul>
+    <p>
+      El titular puede cambiar el contenido, el diseño o este aviso cuando lo necesite. La versión
+      válida es siempre la publicada, con la fecha de actualización que aparece arriba.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.propiedad}>
+    <p>
+      Los textos, el diseño, el logotipo, la marca «{owner.tradeName}», la estructura de la web y el
+      resto de sus contenidos pertenecen al titular o se usan con permiso de sus dueños. Están
+      protegidos por el Real Decreto Legislativo 1/1996 (Ley de Propiedad Intelectual) y por la Ley
+      17/2001 de Marcas.
+    </p>
+    <p>
+      Puedes verlos y compartir el enlace a la web. Lo que no puedes es reproducirlos,
+      distribuirlos, transformarlos ni usarlos con fines comerciales sin autorización por escrito.
+    </p>
+    <p>
+      Las marcas de terceros que se mencionan (como YouTube, Instagram o WhatsApp) son de sus
+      respectivos dueños y se citan solo para identificar sus servicios.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.resultados}>
+    <p>
+      Los casos de la sección «Lo que ya ha pasado» son resultados reales de clientes concretos. Se
+      cuentan sin datos que permitan identificarlos.
+    </p>
+    <p class="legal-note">
+      Cada negocio parte de una situación distinta (oferta, mercado, constancia, inversión de
+      tiempo). Esos resultados no son una promesa ni una garantía de que vayas a obtener los mismos.
+    </p>
+    <p>
+      La revisión de título, miniatura y guion que aparece en la web es un ejemplo ilustrativo, no
+      el trabajo de un cliente real.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.responsabilidad}>
+    <p>
+      El titular revisa el contenido con cuidado, pero no puede garantizar que la web esté siempre
+      disponible o libre de errores. Hasta donde lo permite la ley, no responde de:
+    </p>
+    <ul>
+      <li>Interrupciones o fallos técnicos ajenos a su control.</li>
+      <li>Daños causados por virus u otros elementos que no haya introducido él.</li>
+      <li>El uso que el usuario haga de la información de la web.</li>
+    </ul>
+    <p>
+      La información de la web es general. No sustituye a un análisis de tu caso concreto, que solo
+      se hace dentro de un servicio contratado.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.enlaces}>
+    <p>
+      La web enlaza a servicios de terceros: YouTube, Instagram, WhatsApp y la plataforma
+      Systeme.io, donde está el formulario de contacto. Al pulsar esos enlaces sales de esta web y
+      se aplican las condiciones y la política de privacidad de cada servicio.
+    </p>
+    <p>
+      El titular no controla esas webs ni responde de su contenido. Si detecta que alguna enlaza a
+      contenido ilícito, retirará el enlace de inmediato (art. 17 LSSI-CE).
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.datos}>
+    <p>
+      Cómo se tratan tus datos cuando contactas se explica en la
+      <a href="/privacidad">política de privacidad</a>. Esta web no usa cookies de analítica ni de
+      publicidad; los detalles están en la <a href="/cookies">política de cookies</a>.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.ley}>
+    <p>
+      Este aviso legal se rige por la legislación española. Si eres consumidor, cualquier conflicto
+      se resolverá en los juzgados de tu domicilio. En los demás casos, en los juzgados de
+      <LegalValue value={owner.jurisdiction} />.
+    </p>
+  </LegalSection>
+</LegalLayout>

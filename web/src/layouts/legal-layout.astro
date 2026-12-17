@@ -1,0 +1,191 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/base-layout.astro";
+import LegalToc from "@/components/legal/legal-toc.astro";
+import LegalValue from "@/components/legal/legal-value.astro";
+import { formatLegalDate, legalConfig, pendingLegalFields } from "@/config/legal";
+import { siteConfig } from "@/config/site";
+import { legalLinks } from "@/data/navigation";
+import type { LegalSectionInfo } from "@/lib/legal";
+
+interface Props {
+  /** titulo de la pestaña y del seo */
+  title: string;
+  description: string;
+  /** titular visible: `lead` en texto normal y `em` en cursiva dorada */
+  heading: { lead: string; em: string };
+  intro: string;
+  /** resumen en lenguaje claro: lo que hay que saber sin leer todo */
+  summary: string[];
+  sections: LegalSectionInfo[];
+}
+
+const { title, description, heading, intro, summary, sections } = Astro.props;
+const updated = formatLegalDate(legalConfig.updated);
+const path = Astro.url.pathname.replace(/\/$/, "");
+const otherDocs = legalLinks.filter((l) => l.href !== path);
+
+// aviso en el build mientras queden datos de ejemplo sin rellenar
+const pending = pendingLegalFields();
+if (pending.length && import.meta.env.PROD) {
+  console.warn(`[legal] ${path}: datos pendientes en src/config/legal.ts → ${pending.join(", ")}`);
+}
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="relative isolate overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
+    <div class="legal-halo pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="container-site">
+      <p class="kicker load-fade" style="--d: 0ms">
+        Información legal
+      </p>
+      <h1 class="load-fade mt-7 max-w-[16em] text-[clamp(2.3rem,5vw,3.75rem)]" style="--d: 120ms">
+        {heading.lead} <em>{heading.em}</em>
+      </h1>
+      <p
+        class="load-fade text-dim mt-6 max-w-[38em] text-[1.0625rem] sm:text-lg"
+        style="--d: 260ms"
+      >
+        {intro}
+      </p>
+      <p
+        class="load-fade text-dim mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"
+        style="--d: 380ms"
+      >
+        <span class="inline-flex items-center gap-2">
+          <Icon name="lucide:calendar-check" class="text-gold size-4" aria-hidden="true" />
+          Última actualización: <time datetime={legalConfig.updated}>{updated}</time>
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <Icon name="lucide:list" class="text-gold size-4" aria-hidden="true" />
+          {sections.length} apartados
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <div class="container-site grid gap-12 pb-24 sm:pb-32 lg:grid-cols-12">
+    <!-- indice: desplegable en movil, fijo al lado en escritorio -->
+    <aside class="lg:col-span-3">
+      <div class="lg:sticky lg:top-28">
+        <!-- movil: desplegable cerrado -->
+        <details class="legal-toc border-line bg-ink-raised rounded-xl border lg:hidden">
+          <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-medium">
+            En esta página
+            <Icon
+              name="lucide:chevron-down"
+              class="toc-chevron size-4 transition-transform"
+              aria-hidden="true"
+            />
+          </summary>
+          <nav aria-label="Índice de la página" class="border-line border-t px-3 py-3">
+            <LegalToc sections={sections} />
+          </nav>
+        </details>
+
+        <!-- escritorio: indice fijo -->
+        <nav aria-label="Índice de la página" class="hidden lg:block">
+          <p class="text-gold px-1 text-sm font-medium">En esta página</p>
+          <div class="border-line mt-4 border-l pl-2">
+            <LegalToc sections={sections} />
+          </div>
+        </nav>
+
+        <nav aria-label="Otros textos legales" class="mt-8 hidden px-1 lg:block">
+          <p class="text-gold text-sm font-medium">Otros textos legales</p>
+          <ul class="mt-4 space-y-2.5">
+            {otherDocs.map((doc) => (
+              <li>
+                <a href={doc.href} class="text-dim hover:text-bone link-underline text-[0.9rem]">
+                  {doc.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="min-w-0 lg:col-span-8 lg:col-start-5">
+      <!-- resumen en lenguaje claro -->
+      <div class="border-gold/30 bg-ink-raised relative overflow-hidden rounded-xl border p-6 sm:p-8">
+        <div class="summary-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <h2 class="relative flex items-center gap-3 font-sans text-base font-semibold">
+          <Icon name="lucide:sparkles" class="text-gold-bright size-5" aria-hidden="true" />
+          En pocas palabras
+        </h2>
+        <ul class="relative mt-5 space-y-3">
+          {summary.map((item) => (
+            <li class="text-dim flex gap-3 text-[0.975rem] leading-relaxed">
+              <Icon name="lucide:check" class="text-gold mt-1 size-4 shrink-0" aria-hidden="true" />
+              <span set:html={item} />
+            </li>
+          ))}
+        </ul>
+        <p class="text-faint relative mt-6 text-xs">
+          Este resumen ayuda a entender el texto, pero no lo sustituye: lo que vale es el contenido
+          completo de abajo.
+        </p>
+      </div>
+
+      <article class="legal-prose mt-6">
+        <slot />
+      </article>
+
+      <!-- contacto para dudas legales -->
+      <div class="border-line mt-16 flex flex-col gap-6 rounded-xl border p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <p class="font-serif text-xl">
+            ¿Alguna <em class="text-gold-bright">duda?</em>
+          </p>
+          <p class="text-dim mt-2 text-[0.95rem]">
+            Escríbeme a <LegalValue value={legalConfig.owner.email} /> y te respondo personalmente.
+          </p>
+        </div>
+        <a
+          href={siteConfig.contact.whatsapp}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-ghost shrink-0 !px-4 !py-2.5 text-sm"
+        >
+          <Icon name="simple-icons:whatsapp" class="size-4" aria-hidden="true" />
+          WhatsApp
+        </a>
+      </div>
+
+      <nav aria-label="Otros textos legales" class="mt-10 lg:hidden">
+        <p class="text-gold text-sm font-medium">Otros textos legales</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {otherDocs.map((doc) => (
+            <li>
+              <a
+                href={doc.href}
+                class="border-line text-dim hover:text-bone hover:border-gold inline-block rounded-full border px-4 py-2 text-sm transition-colors"
+              >
+                {doc.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-halo {
+    background: radial-gradient(45% 60% at 15% 30%, rgb(201 168 76 / 0.09), transparent 70%);
+  }
+
+  .summary-glow {
+    background: radial-gradient(60% 80% at 100% 0%, rgb(201 168 76 / 0.08), transparent 70%);
+  }
+
+  .legal-toc[open] .toc-chevron {
+    transform: rotate(180deg);
+  }
+
+  .legal-toc summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import type { LegalSectionInfo } from "@/lib/legal";
+
+type Props = LegalSectionInfo;
+
+const { id, title, n } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="legal-section">
+  <h2 id={`${id}-title`}>
+    <span class="legal-num" aria-hidden="true">
+      {String(n).padStart(2, "0")}
+    </span>
+    {title}
+  </h2>
+  <slot />
+</section>

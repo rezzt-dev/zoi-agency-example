@@ -1,0 +1,80 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "@/config/site";
+import { hero } from "@/data/content";
+import ChapterPlayer from "@/components/ui/chapter-player.astro";
+---
+
+<section id="hero" class="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28">
+  <!-- halo dorado de fondo -->
+  <div class="hero-halo pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-6 xl:col-span-6">
+      <p class="kicker load-fade mb-7" style="--d: 0ms">
+        {hero.kicker}
+      </p>
+
+      <h1 class="max-w-[13em] text-[clamp(2.4rem,5.6vw,4.25rem)]">
+        {hero.titleLines.map((line, i) => (
+          <span class="line-mask">
+            <span style={`--i:${i}`}>{line.em ? <em>{line.text}</em> : line.text}</span>
+          </span>
+        ))}
+      </h1>
+
+      <p
+        class="load-fade text-dim mt-7 max-w-[34em] text-[1.0625rem] sm:text-lg"
+        style="--d: 420ms"
+      >
+        {hero.lede}
+      </p>
+
+      <div class="load-fade mt-9 flex flex-wrap items-center gap-3" style="--d: 540ms">
+        <a
+          href={siteConfig.contact.whatsapp}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          data-magnetic
+        >
+          <Icon name="simple-icons:whatsapp" class="size-[18px]" aria-hidden="true" />
+          Escríbeme por WhatsApp
+        </a>
+        <a href={hero.secondary.href} class="btn btn-ghost group">
+          {hero.secondary.label}
+          <Icon
+            name="lucide:arrow-down"
+            class="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+
+      <p
+        class="load-fade text-dim mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+        style="--d: 660ms"
+      >
+        <span>Para</span>
+        {hero.audience.map((who, i) => (
+          <>
+            {i > 0 && <span class="bg-gold/60 size-1 rounded-full" aria-hidden="true" />}
+            <span class="text-bone">{who}</span>
+          </>
+        ))}
+      </p>
+    </div>
+
+    <div class="lg:col-span-6 xl:col-span-6">
+      <ChapterPlayer />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-halo {
+    background:
+      radial-gradient(60% 50% at 78% 38%, rgb(201 168 76 / 0.1), transparent 70%),
+      radial-gradient(40% 40% at 10% 0%, rgb(232 201 106 / 0.05), transparent 70%);
+  }
+</style>

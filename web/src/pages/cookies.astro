@@ -1,0 +1,162 @@
+---
+import LegalSection from "@/components/legal/legal-section.astro";
+import LegalLayout from "@/layouts/legal-layout.astro";
+import { defineSections } from "@/lib/legal";
+
+/*
+ * IMPORTANTE: hoy la web no instala cookies ni usa almacenamiento del navegador, por eso no
+ * necesita banner. si algun dia se añade analitica (google analytics, meta pixel...), videos
+ * de youtube incrustados, chats o mapas, hay que poner un banner que pida consentimiento
+ * ANTES de cargarlos (art. 22.2 lssi-ce y guia de cookies de la aepd) y actualizar esta pagina.
+ */
+
+const { list, byId: s } = defineSections({
+  que: "Qué son las cookies",
+  usamos: "Qué cookies usa esta web",
+  terceros: "Enlaces a otros servicios",
+  gestionar: "Cómo borrar o bloquear cookies",
+  cambios: "Cambios en esta política",
+});
+
+const browsers = [
+  { name: "Chrome", href: "https://support.google.com/chrome/answer/95647?hl=es" },
+  { name: "Firefox", href: "https://support.mozilla.org/es/kb/Borrar%20cookies" },
+  { name: "Safari", href: "https://support.apple.com/es-es/guide/safari/sfri11471/mac" },
+  {
+    name: "Edge",
+    href: "https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09",
+  },
+];
+---
+
+<LegalLayout
+  title="Política de cookies"
+  description="Zoi Agency no usa cookies de analítica, publicidad ni seguimiento. Información según el artículo 22.2 de la LSSI-CE."
+  heading={{ lead: "Política de", em: "cookies" }}
+  intro="La versión corta: esta web no te rastrea. Por eso no ves ningún banner pidiéndote que aceptes cookies."
+  summary={[
+    "Esta web <strong>no instala cookies</strong> de analítica, publicidad ni seguimiento.",
+    "Tampoco guarda nada en tu navegador para identificarte o recordarte.",
+    "Las fuentes y los recursos se sirven desde el propio servidor, sin llamar a Google ni a otros terceros.",
+    "Si pulsas un enlace a YouTube, Instagram o WhatsApp, ya en su web se aplican sus propias cookies.",
+  ]}
+  sections={list}
+>
+  <LegalSection {...s.que}>
+    <p>
+      Una cookie es un pequeño archivo que una web guarda en tu navegador para recordar información:
+      que has iniciado sesión, tus preferencias o qué páginas has visitado. Algunas son
+      imprescindibles para que la web funcione; otras sirven para medir visitas o mostrar
+      publicidad.
+    </p>
+    <p>
+      La ley (art. 22.2 de la LSSI-CE) obliga a pedir tu consentimiento antes de instalar cookies
+      que no sean imprescindibles.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.usamos}>
+    <div class="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tipo</th>
+            <th scope="col">¿Se usa?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Analítica (contar visitas, medir comportamiento)</th>
+            <td>No</td>
+          </tr>
+          <tr>
+            <th scope="row">Publicidad o seguimiento entre webs</th>
+            <td>No</td>
+          </tr>
+          <tr>
+            <th scope="row">Personalización o preferencias</th>
+            <td>No</td>
+          </tr>
+          <tr>
+            <th scope="row">Contenido incrustado de terceros (vídeos, mapas, redes)</th>
+            <td>No</td>
+          </tr>
+          <tr>
+            <th scope="row">Técnicas imprescindibles</th>
+            <td>
+              Esta web no las necesita. El proveedor de alojamiento podría usar alguna de forma
+              puntual para protegerla frente a ataques; esas cookies están exentas de
+              consentimiento.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Como no hay cookies que requieran tu permiso, no se muestra ningún aviso ni panel de
+      configuración. Si eso cambia, verás un aviso para elegir antes de que se instale nada.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.terceros}>
+    <p>
+      La web enlaza a YouTube, Instagram, WhatsApp y al formulario de contacto alojado en
+      Systeme.io. Estos enlaces no cargan nada de esos servicios hasta que los pulsas. Una vez en su
+      web, cada servicio usa sus propias cookies según su política:
+    </p>
+    <ul>
+      <li>
+        <a
+          href="https://policies.google.com/technologies/cookies?hl=es"
+          target="_blank"
+          rel="noopener"
+        >
+          Cookies de Google y YouTube
+        </a>
+      </li>
+      <li>
+        <a
+          href="https://privacycenter.instagram.com/policies/cookies/"
+          target="_blank"
+          rel="noopener"
+        >
+          Cookies de Instagram
+        </a>
+      </li>
+      <li>
+        <a href="https://www.whatsapp.com/legal/cookies" target="_blank" rel="noopener">
+          Cookies de WhatsApp
+        </a>
+      </li>
+      <li>
+        <a href="https://systeme.io/es/privacy-policy" target="_blank" rel="noopener">
+          Privacidad y cookies de Systeme.io
+        </a>
+      </li>
+    </ul>
+  </LegalSection>
+
+  <LegalSection {...s.gestionar}>
+    <p>
+      Aunque esta web no use cookies, puedes borrar o bloquear las de cualquier sitio desde la
+      configuración de tu navegador:
+    </p>
+    <ul>
+      {browsers.map((b) => (
+        <li>
+          <a href={b.href} target="_blank" rel="noopener">
+            {b.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </LegalSection>
+
+  <LegalSection {...s.cambios}>
+    <p>
+      Si en el futuro se añade alguna herramienta que use cookies no imprescindibles, se actualizará
+      esta página y se pedirá tu consentimiento antes de instalarlas. Puedes ver cómo trato tus
+      datos en la <a href="/privacidad">política de privacidad</a>.
+    </p>
+  </LegalSection>
+</LegalLayout>

@@ -1,0 +1,30 @@
+---
+/** marca: "z" en cursiva de fraunces, dorada, dentro de un marco fino + nombre */
+interface Props {
+  class?: string;
+  withName?: boolean;
+}
+
+const { class: className, withName = true } = Astro.props;
+---
+
+<a
+  href="/"
+  class:list={["group inline-flex items-center gap-3 rounded-md", className]}
+  aria-label="Zoi Agency, ir al inicio"
+>
+  <span
+    class="border-gold/40 bg-ink-raised text-gold-bright group-hover:border-gold-bright relative grid size-9 place-items-center rounded-[9px] border font-serif text-[1.35rem] leading-none italic transition-colors duration-300"
+    aria-hidden="true"
+  >
+    <span class="-mt-0.5 -ml-px">Z</span>
+  </span>
+  {withName && (
+    <span
+      class="font-serif text-[1.15rem] leading-none font-medium tracking-[-0.01em]"
+      aria-hidden="true"
+    >
+      Zoi <span class="text-gold-bright italic">Agency</span>
+    </span>
+  )}
+</a>

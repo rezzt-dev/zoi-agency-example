@@ -1,0 +1,19 @@
+---
+import { isPending } from "@/config/legal";
+
+/** pinta un dato legal; si sigue siendo de ejemplo (entre corchetes) lo resalta */
+interface Props {
+  value: string;
+}
+
+const { value } = Astro.props;
+const pending = isPending(value);
+---
+
+{pending ? (
+  <mark class="legal-pending" title="Dato de ejemplo pendiente de rellenar">
+    {value}
+  </mark>
+) : (
+  value
+)}

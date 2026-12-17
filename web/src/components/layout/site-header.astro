@@ -1,0 +1,205 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "@/config/site";
+import { mainNav, socialLinks } from "@/data/navigation";
+import Logo from "@/components/ui/logo.astro";
+---
+
+<header
+  data-header
+  class="group/header fixed inset-x-0 top-0 z-header transition-[translate,background-color,border-color] duration-500 ease-(--ease-out-expo)"
+>
+  <div
+    class="header-bg border-line/0 absolute inset-0 border-b transition-colors duration-500"
+    aria-hidden="true"
+  ></div>
+  <div class="container-site relative flex h-18 items-center justify-between gap-6">
+    <Logo />
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {mainNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-nav-link
+              class="nav-link text-dim hover:text-bone relative rounded-md px-3.5 py-2 text-[0.9rem] transition-colors"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={siteConfig.contact.whatsapp}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-primary hidden !px-4 !py-2.5 text-[0.9rem] sm:inline-flex"
+        data-magnetic
+      >
+        <Icon name="simple-icons:whatsapp" class="size-4" aria-hidden="true" />
+        Escríbeme
+      </a>
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="text-bone hover:text-gold-bright grid size-11 place-items-center rounded-md md:hidden"
+      >
+        <span class="sr-only">Abrir menú</span>
+        <span class="menu-icon relative block h-3 w-5" aria-hidden="true">
+          <span class="absolute inset-x-0 top-0 h-px bg-current transition-transform duration-300"></span>
+          <span class="absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-300"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+  <!-- progreso de lectura -->
+  <div
+    class="bg-gold-bright absolute inset-x-0 bottom-0 h-px origin-left scale-x-0"
+    data-scroll-progress
+    aria-hidden="true"
+  ></div>
+</header>
+
+<div
+  id="mobile-menu"
+  data-menu
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú"
+  class="mobile-menu bg-ink fixed inset-0 z-menu flex flex-col md:hidden"
+  hidden
+>
+  <div class="container-site flex h-18 items-center justify-between">
+    <Logo />
+    <button
+      type="button"
+      data-menu-close
+      class="text-bone hover:text-gold-bright grid size-11 place-items-center rounded-md"
+    >
+      <span class="sr-only">Cerrar menú</span>
+      <Icon name="lucide:x" class="size-6" aria-hidden="true" />
+    </button>
+  </div>
+  <nav aria-label="Menú móvil" class="container-site flex flex-1 flex-col justify-center pb-10">
+    <ul class="flex flex-col">
+      {mainNav.map((item, i) => (
+        <li class="menu-item border-line border-b" style={`--i: ${i}`}>
+          <a
+            href={item.href}
+            data-menu-link
+            class="hover:text-gold-bright flex items-baseline justify-between py-5 font-serif text-[2rem] leading-none transition-colors"
+          >
+            {item.label}
+            <Icon name="lucide:arrow-up-right" class="text-gold size-5" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a
+      href={siteConfig.contact.whatsapp}
+      target="_blank"
+      rel="noopener"
+      class="menu-item btn btn-primary mt-10 w-full"
+      style={`--i: ${mainNav.length}`}
+    >
+      <Icon name="simple-icons:whatsapp" class="size-[18px]" aria-hidden="true" />
+      Escríbeme por WhatsApp
+    </a>
+    <ul class="menu-item mt-8 flex gap-6" style={`--i: ${mainNav.length + 1}`}>
+      {socialLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener"
+            class="text-dim hover:text-bone inline-flex items-center gap-2 text-sm"
+          >
+            {link.icon && <Icon name={link.icon} class="size-4" aria-hidden="true" />}
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<style>
+  /* fondo del header: aparece al hacer scroll */
+  [data-header].is-scrolled .header-bg {
+    background: color-mix(in oklab, var(--color-ink) 88%, transparent);
+    backdrop-filter: blur(10px) saturate(1.2);
+    border-color: var(--color-line);
+  }
+
+  [data-header].is-hidden:not(:focus-within) {
+    translate: 0 -100%;
+  }
+
+  /* enlace activo segun la seccion visible */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.3rem;
+    height: 1px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+
+  .nav-link[aria-current="true"] {
+    color: var(--color-bone);
+  }
+
+  .nav-link[aria-current="true"]::after,
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* menu movil */
+  .mobile-menu:not([hidden]) {
+    animation: menu-in 0.45s var(--ease-out-expo) both;
+  }
+
+  .mobile-menu:not([hidden]) .menu-item {
+    animation: menu-item-in 0.6s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 80ms);
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes menu-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu:not([hidden]),
+    .mobile-menu:not([hidden]) .menu-item {
+      animation: none;
+    }
+  }
+</style>

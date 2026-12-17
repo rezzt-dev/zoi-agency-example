@@ -1,0 +1,252 @@
+---
+import LegalSection from "@/components/legal/legal-section.astro";
+import LegalValue from "@/components/legal/legal-value.astro";
+import { legalConfig } from "@/config/legal";
+import LegalLayout from "@/layouts/legal-layout.astro";
+import { defineSections } from "@/lib/legal";
+
+const { owner } = legalConfig;
+
+const { list, byId: s } = defineSections({
+  partes: "Quién presta el servicio y a quién",
+  servicio: "Qué incluye el servicio",
+  proceso: "Cómo se contrata",
+  precio: "Precio y forma de pago",
+  resultados: "Qué puedes esperar (y qué no)",
+  compromisos: "Compromisos de cada parte",
+  propiedad: "Propiedad del contenido",
+  confidencialidad: "Confidencialidad",
+  baja: "Duración, baja y desistimiento",
+  responsabilidad: "Límite de responsabilidad",
+  conflictos: "Ley aplicable y conflictos",
+});
+---
+
+<LegalLayout
+  title="Condiciones de contratación"
+  description="Condiciones generales de los servicios de estrategia, guiones, revisión y acompañamiento en YouTube de Zoi Agency."
+  heading={{ lead: "Condiciones de", em: "contratación" }}
+  intro="Las reglas del juego cuando trabajamos juntos: qué incluye el servicio, cómo se paga, qué pasa si quieres dejarlo y qué no te puedo prometer."
+  summary={[
+    "Antes de empezar recibes una <strong>propuesta por escrito</strong> con el servicio, el precio y la duración. Nada se cobra sin que la aceptes.",
+    "Te acompaño con método y dedicación, pero <strong>no puedo garantizar resultados concretos</strong>: dependen también de ti y de tu mercado.",
+    "Los guiones y materiales hechos para ti son tuyos cuando estén pagados.",
+    "Si eres consumidor, tienes 14 días para desistir. Los profesionales se rigen por lo pactado en la propuesta.",
+  ]}
+  sections={list}
+>
+  <LegalSection {...s.partes}>
+    <p>
+      Estas condiciones regulan los servicios que presta <LegalValue value={owner.name} />, con
+      nombre comercial {owner.tradeName}, NIF <LegalValue value={owner.nif} /> y domicilio en
+      <LegalValue value={owner.address} /> (en adelante, «{owner.tradeName}»), a quien los contrata
+      (en adelante, «el cliente»).
+    </p>
+    <p>
+      Los servicios están pensados para profesionales y empresas: coaches, consultores y agencias
+      que contratan para su actividad. Si contratas como particular, fuera de tu actividad
+      profesional, se te aplican además los derechos de consumidor del Real Decreto Legislativo
+      1/2007, que se indican en estas condiciones y que prevalecen sobre cualquier cláusula que los
+      limite.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.servicio}>
+    <p>Según la propuesta que se acuerde, el servicio puede incluir:</p>
+    <ul>
+      <li>
+        <strong>Estrategia:</strong> definición del cliente ideal, la oferta y los temas del canal.
+      </li>
+      <li>
+        <strong>Guiones:</strong> estructura y revisión de guiones manteniendo tu forma de hablar.
+      </li>
+      <li>
+        <strong>Revisión:</strong> comentarios sobre título, miniatura y guion antes de publicar.
+      </li>
+      <li>
+        <strong>Acompañamiento:</strong> seguimiento periódico y contacto directo durante el
+        proceso.
+      </li>
+    </ul>
+    <p>
+      El alcance exacto (número de vídeos, sesiones, canales de contacto y plazos de respuesta) es
+      el que figure en la propuesta. Lo que no aparezca allí no está incluido. Salvo que se diga lo
+      contrario, el servicio no incluye grabación, edición de vídeo, diseño de miniaturas, gestión
+      del canal ni inversión en publicidad.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.proceso}>
+    <ol>
+      <li>Me escribes y hablamos de tu caso, sin compromiso.</li>
+      <li>
+        Si tiene sentido trabajar juntos, te envío una propuesta por escrito (correo, PDF o mensaje)
+        con el servicio, el precio, la forma de pago y la duración.
+      </li>
+      <li>
+        El contrato queda cerrado cuando aceptas la propuesta por escrito y haces el primer pago.
+      </li>
+      <li>
+        Te confirmo la contratación por escrito y te envío estas condiciones en un soporte duradero.
+      </li>
+    </ol>
+    <p>
+      Si la propuesta y estas condiciones dicen cosas distintas, manda la propuesta, salvo en lo que
+      perjudique derechos que la ley reconoce a los consumidores. El contrato se formaliza en
+      español.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.precio}>
+    <ul>
+      <li>
+        El precio es el que figura en la propuesta. Se indicará siempre si incluye o no el IVA y los
+        demás impuestos aplicables.
+      </li>
+      <li>
+        Salvo que se pacte otra cosa, el pago se hace por adelantado, al inicio de cada periodo o
+        fase, mediante transferencia bancaria o el medio que se indique en la propuesta.
+      </li>
+      <li>Recibirás factura por cada pago.</li>
+      <li>
+        Si un pago se retrasa, puedo pausar el servicio hasta que se regularice, avisándote antes
+        por escrito.
+      </li>
+      <li>
+        El precio de un servicio ya contratado no cambia durante el periodo pagado. Para
+        renovaciones, avisaré de cualquier cambio con al menos 30 días de antelación.
+      </li>
+    </ul>
+  </LegalSection>
+
+  <LegalSection {...s.resultados}>
+    <p class="legal-note">
+      Mi compromiso es poner el método, la experiencia y la dedicación acordados (obligación de
+      medios). No puedo garantizar un número de visualizaciones, suscriptores, leads, clientes ni
+      ingresos (no es una obligación de resultado).
+    </p>
+    <p>
+      Esos resultados dependen también de factores que no controlo: tu oferta y su precio, tu
+      mercado, la constancia al publicar, cómo aplicas las recomendaciones, la competencia y los
+      cambios en el algoritmo y las normas de YouTube. Los casos que aparecen en la web son reales,
+      pero no son una garantía de que obtengas lo mismo.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.compromisos}>
+    <h3>Por mi parte</h3>
+    <ul>
+      <li>Prestar el servicio con diligencia profesional y en los plazos acordados.</li>
+      <li>Responder dentro de los plazos indicados en la propuesta.</li>
+      <li>Tratar tu información con confidencialidad.</li>
+    </ul>
+    <h3>Por tu parte</h3>
+    <ul>
+      <li>Darme la información necesaria, que sea veraz, y entregar el material a tiempo.</li>
+      <li>Pagar en los plazos acordados.</li>
+      <li>
+        Asegurarte de que tienes derechos sobre lo que publicas (música, imágenes, marcas) y de que
+        tu contenido cumple la ley y las normas de YouTube.
+      </li>
+      <li>
+        Decidir qué publicas: la decisión final y la responsabilidad sobre el contenido publicado
+        son tuyas.
+      </li>
+    </ul>
+  </LegalSection>
+
+  <LegalSection {...s.propiedad}>
+    <ul>
+      <li>
+        <strong>Tu contenido es tuyo:</strong> vídeos, canal, marca y materiales que aportas siguen
+        siendo tuyos.
+      </li>
+      <li>
+        <strong>Lo hecho para ti:</strong> los guiones, títulos y textos creados específicamente
+        para tu canal pasan a ser tuyos para usarlos sin límite una vez pagado el servicio
+        correspondiente.
+      </li>
+      <li>
+        <strong>Mi método:</strong> las plantillas, metodologías, formaciones y conocimientos que
+        uso con todos los clientes siguen siendo míos. Puedes usarlos para tu negocio, pero no
+        revenderlos ni compartirlos con terceros.
+      </li>
+      <li>
+        Solo mencionaré tu nombre o tus resultados como caso de éxito si me das permiso expreso por
+        escrito.
+      </li>
+    </ul>
+  </LegalSection>
+
+  <LegalSection {...s.confidencialidad}>
+    <p>
+      Toda la información de tu negocio que conozca por el servicio (cifras, clientes, estrategias)
+      es confidencial: no la compartiré con nadie, salvo obligación legal. Este compromiso se
+      mantiene después de terminar el servicio. Cómo trato tus datos personales se explica en la
+      <a href="/privacidad">política de privacidad</a>.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.baja}>
+    <h3>Duración y baja</h3>
+    <p>
+      La duración es la que figure en la propuesta. En los servicios por periodos (por ejemplo,
+      mensuales), cualquiera de las partes puede no renovar avisando por escrito antes del inicio
+      del siguiente periodo. Los periodos ya pagados y empezados no se devuelven, salvo
+      incumplimiento por mi parte.
+    </p>
+    <p>
+      Cualquiera de las partes puede terminar el contrato si la otra incumple de forma grave sus
+      obligaciones y no lo corrige en los 15 días siguientes a recibir un aviso por escrito.
+    </p>
+
+    <h3>Derecho de desistimiento (solo consumidores)</h3>
+    <p>
+      Si contratas como consumidor a distancia, tienes 14 días naturales desde que se cierra el
+      contrato para desistir sin dar explicaciones (arts. 102 y siguientes del RDL 1/2007). Basta
+      con que me lo comuniques por escrito a <LegalValue value={owner.email} />, por ejemplo con
+      este texto: «Desisto del contrato de servicios con {owner.tradeName} aceptado el [fecha]»,
+      junto a tu nombre y la fecha.
+    </p>
+    <p>
+      Te devolveré lo pagado en un máximo de 14 días por el mismo medio de pago. Si me pediste
+      expresamente empezar antes de que terminara ese plazo, pagarás solo la parte proporcional del
+      servicio ya prestado (art. 108.3). Si el servicio se ha completado del todo dentro de ese
+      plazo, habiéndolo pedido tú expresamente y reconociendo que así perdías el derecho, ya no
+      podrás desistir (art. 103.a).
+    </p>
+    <p>
+      Los profesionales y empresas que contratan para su actividad no tienen este derecho legal; se
+      aplica lo pactado en la propuesta.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.responsabilidad}>
+    <p>
+      Con los clientes profesionales, mi responsabilidad total por el servicio se limita a lo pagado
+      en los últimos tres meses, y no respondo del lucro cesante ni de daños indirectos. Esta
+      limitación no se aplica en caso de dolo o culpa grave, ni a los clientes consumidores, que
+      conservan todos los derechos que les reconoce la ley.
+    </p>
+    <p>
+      No respondo de decisiones de terceras plataformas (como el cierre o la limitación de un canal
+      por parte de YouTube), salvo que se deban a una recomendación mía contraria a sus normas.
+    </p>
+  </LegalSection>
+
+  <LegalSection {...s.conflictos}>
+    <p>
+      Estas condiciones se rigen por la ley española. Si surge un problema, te pido que me escribas
+      primero: casi todo se resuelve hablando. Antes de acudir a los tribunales, las partes
+      intentarán una negociación previa, como prevé la Ley Orgánica 1/2025 de eficiencia del
+      Servicio Público de Justicia.
+    </p>
+    <p>
+      Si no hay acuerdo, los consumidores pueden acudir a los juzgados de su domicilio o a las
+      juntas arbitrales de consumo, y presentar una reclamación ante los servicios de consumo de su
+      comunidad autónoma. Para los clientes profesionales, las partes se someten a los juzgados de
+      <LegalValue value={owner.jurisdiction} />.
+    </p>
+    <p>Si alguna cláusula se declarase nula, el resto seguirá siendo válido.</p>
+  </LegalSection>
+</LegalLayout>
